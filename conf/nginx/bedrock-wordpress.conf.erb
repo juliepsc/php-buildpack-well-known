@@ -7,9 +7,9 @@ location / {
 
 rewrite /wp-admin$ $scheme://$host$uri/ permanent;
 
-location ~ /\. {
-	deny all;
-}
+location ~* /\.(?!well-known\/) {
+  deny all;
+} 
 
 location ~* /(?:uploads|files)/.*\.php$ {
 	deny all;
