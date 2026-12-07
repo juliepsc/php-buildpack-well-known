@@ -1,6 +1,8 @@
 # Default configuration for non-framework apps
 root /app/web/<%= ENV['DOCUMENT_ROOT'] %>;
 
+large_client_header_buffers 4 32k;
+
 location / {
 	try_files $uri $uri/ /index.php?$args;
 }
